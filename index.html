@@ -55,7 +55,11 @@
 
           const redirectUrl = `${FORM_DOMAIN}${FORM_PATH}?usp=pp_url&${ENTRY_NAME}=${displayName}&${ENTRY_USER_ID}=${userId}&pageHistory=0,1,2`;
 
-          window.location.replace(redirectUrl);
+          liff.openWindow({
+            url: redirectUrl,
+            external: true
+          });
+          liff.closeWindow();
 
         } catch (err) {
           document.getElementById('status').innerText = "エラーが発生しました: " + err.message;
