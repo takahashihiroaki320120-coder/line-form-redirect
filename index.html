@@ -55,11 +55,16 @@
 
           const redirectUrl = `${FORM_DOMAIN}${FORM_PATH}?usp=pp_url&${ENTRY_NAME}=${displayName}&${ENTRY_USER_ID}=${userId}&pageHistory=0,1,2`;
 
-          liff.openWindow({
-            url: redirectUrl,
-            external: true
-          });
-          liff.closeWindow();
+          if (liff.isInClient()) {
+            liff.openWindow({
+              url: redirectUrl,
+              external: true
+            });
+            liff.closeWindow();
+          } else {
+            // PCや外部ブラウザの場合は現在のタブをそのままフォームへ移動
+            window.location.replace(redirectUrl);
+          }
 
         } catch (err) {
           document.getElementById('status').innerText = "エラーが発生しました: " + err.message;
